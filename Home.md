@@ -201,11 +201,9 @@ README.mdファイルはマークダウン記法という文法を用いて作�
 gitにはブランチという超便利な機能があります。
 簡単にいうと、安全に複数の開発の枝分かれ(=branch)を管理できる機能です。
 
-参考
-
-ブランチとは
-
-http://www.backlog.jp/git-guide/stepup/stepup1_1.html
+参考  
+ブランチとは  
+http://www.backlog.jp/git-guide/stepup/stepup1_1.html  
 
 今からブランチを実際に作成してみましょう。
 
