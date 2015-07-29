@@ -17,6 +17,13 @@ git version x.x.x
 ### Git の初期設定を行う。
 
 ユーザー名とメールアドレスを登録します。
+
+既に設定済みかどうかを確認するには、以下のコマンドで確認できます。
+<pre>
+$ git config --global --list"
+</pre>
+
+登録は以下のようにして実施します。
 <pre>
 $ git config --global user.name "名前"
 $ git config --global user.email "メールアドレス"
@@ -116,8 +123,10 @@ Initialize this repository with a READMEのチェックは今回外してくだ�
 <pre>
 $ git remote add origin https://github.com/[githubアカウント]/[github上のリポジトリ名].git
 </pre>
-これは origin という名前 =  https://github.com/[githubアカウント]/[github上のリポジトリ名].git
-というリモートリポジトリの情報を登録します。という意味です。
+これは origin という名前で、 https://github.com/[githubアカウント]/[github上のリポジトリ名].git
+の別名を登録して、あとあと使いやすくするために行います。
+またoriginというのは新規にcloneしたときにもデフォルトで作成される別名です。
+
 
 次に、以下のコマンドを実施して、実際にPUSH します。
 <pre>
@@ -131,6 +140,14 @@ To https://github.com/suzukiyuichi/git_practice.git
  * [new branch]      master -> master
 Branch master set up to track remote branch master from origin.
 </pre>
+
+さきほど、https://github.com/[githubアカウント]/[github上のリポジトリ名].git に origin という別名を付けたので
+push 時に origin を指定しています。
+origin はあくまでも別名なので、直接に
+<pre>
+$ git push -u https://github.com/[githubアカウント]/[github上のリポジトリ名].git master
+</pre>
+と書いてもpush出来ます
 
 ## README.md を書いてみよう
 
