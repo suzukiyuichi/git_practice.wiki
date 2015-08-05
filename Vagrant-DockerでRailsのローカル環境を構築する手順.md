@@ -107,7 +107,7 @@ Docker version 1.7.1, build 786b29d-dirty
 * IDCFクラウドにログイン(https://account.idcfcloud.com/auth/login)
 * CoreOSをテンプレートにマシンを作成。
 * SSHキーの作成
-* ネットワークの設定
+* ネットワークの設定(グローバルでSSHとHTTPポートを空ける)
 <br/>
 <br/>
 ## ４.　Docker上にRailsの環境を作ってみる。
@@ -258,3 +258,37 @@ core@core-01 ~ $ docker push suzukiyuichi/rails
 <br/>
 <br/>
 ## ６．　IDCFクラウドからimageを取得する。
+### Docker Hubにログインする。
+CoreOS上で以下のコマンドを実行して、Docker Hub
+にログインする。
+<pre>
+core@idcf-coreos ~ $ docker login
+Username: suzukiyuichi
+Password:
+Email: suzukiyuichi99@gmail.com
+WARNING: login credentials saved in /home/core/.dockercfg
+Login Succeeded
+</pre>
+<br/>
+<br/>
+### Docker Hubから作成したイメージを取得する。
+<pre>
+core@idcf-coreos ~ $ docker pull suzukiyuichi/rails
+latest: Pulling from suzukiyuichi/rails
+83e4dde6b9cf: Pull complete
+b670fb0c7ecd: Pull complete
+29460ac93442: Pull complete
+d2a0ecffe6fa: Pull complete
+dec3985d0363: Already exists
+Digest: sha256:862afaf21c138263e192bab7cadd9a3c4c00191c489f96ce121ce0a01a1e1608
+Status: Downloaded newer image for suzukiyuichi/rails:latest
+</pre>
+<br/>
+<br/>
+### バックグラウンドでコンテナを実行する。
+※Railsの知見が無いため、とりあえずubunts上でnginxを動かしてバックグランドでコンテナを実行してみた
+<pre>
+$ docker run -d -p 80:80 --name nginx1 suzukiyuichi/nginx /usr/sbin/nginx -g 'daemon off;' -c /etc/nginx/nginx.conf
+</pre>
+<br/>
+<br/>
