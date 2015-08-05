@@ -229,3 +229,32 @@ root@xxxxxxxxxxxx:/# exit
 $ docker commit ubuntu1 suzukiyuichi/nginx
 $ docker run -d -p 80:80 --name nginx1 suzukiyuichi/nginx /usr/sbin/nginx -g 'daemon off;' -c /etc/nginx/nginx.conf
 </pre>
+<br/>
+<br/>
+## ５．　Docker Hubにコンテナを公開
+### Docker Hubのアカウントを登録する
+Docker Webサイト「Sign Up」もしくは「Sign Up with Github」をクリックし登録画面を表示します。<br/>
+https://hub.docker.com/account/signup/
+<br/>
+「Sign Up with Github」ではなくアカウント登録を行った人はメールがそうしんされているので、メールから認証を完了させてください。
+### CoreOSからDocker Hubへのログインする
+CoreOS上で以下のコマンドを実行して、Docker Hub
+にログインする。
+<pre>
+core@core-01 ~ $ docker login
+Username: suzukiyuichi
+Password:
+Email: suzukiyuichi99@gmail.com
+WARNING: login credentials saved in /home/core/.docker/config.json
+Login Succeeded
+</pre>
+<br/>
+<br/>
+### CoreOSからDocker Hubへのイメージをpushする。
+CoreOS上で以下のコマンドを実行して、Docker Hub に push する。
+<pre>
+core@core-01 ~ $ docker push suzukiyuichi/rails
+</pre>
+<br/>
+<br/>
+## ６．　IDCFクラウドからimageを取得する。
