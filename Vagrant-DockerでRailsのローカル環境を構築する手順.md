@@ -223,6 +223,31 @@ rails                latest              722c7f393bc4        3 weeks ago        
 </pre>
 <br/>
 
+### Railsの初期構築を行う
+以下の手順でRailsの初期環境を構築します。
+
+#### ① 練習用のディレクトリの作成
+<pre>
+root@fa946fa7d15e:/# mkdir sample
+root@fa946fa7d15e:/# cd sample/
+root@fa946fa7d15e:/sample#
+</pre>
+
+#### ② アプリケーションの作成
+<pre>
+root@fa946fa7d15e:/sample# rails new myapp
+</pre>
+
+#### ③ アプリケーションの作成
+<pre>
+root@fa946fa7d15e:/sample# rails new myapp
+root@fa946fa7d15e:/sample# cd myapp
+root@fa946fa7d15e:/sample/myapp# bundle install
+</pre>
+
+
+
+
 ### 実際の運用を想定してバックグラウンドでコンテナを実行する。
 ※Railsの知見が無いため、とりあえずubunts上でnginxを動かしてバックグランドでコンテナを実行してみた
 <pre>
