@@ -259,7 +259,6 @@ root@fa946fa7d15e:/sample/myapp# bundle install
 コンテナを起動する。
 <pre>
 core@core-01 ~ $ docker run -it -p 80:3000 -v /sample/myapp:/opt --name rails1 suzukiyuichi/rails /bin/bash
-$ docker run -it --name ubuntu1 ubuntu /bin/bash
 </pre>
 
 ### Railsアプリを起動する。
