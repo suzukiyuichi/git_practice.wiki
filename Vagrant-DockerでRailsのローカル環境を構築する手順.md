@@ -255,16 +255,27 @@ root@fa946fa7d15e:/sample/myapp# bundle install
 
 
 
-### 実際の運用を想定してバックグラウンドでコンテナを実行する。
-※Railsの知見が無いため、とりあえずubunts上でnginxを動かしてバックグランドでコンテナを実行してみた
+### Railsを動かしてみる。
+コンテナを起動する。
 <pre>
-$ docker pull ubunts
+core@core-01 ~ $ docker run -it -p 80:3000 -v /sample/myapp:/opt --name rails1 suzukiyuichi/rails /bin/bash
 $ docker run -it --name ubuntu1 ubuntu /bin/bash
-root@xxxxxxxxxxxx:/# apt-get install -y nginx
-root@xxxxxxxxxxxx:/# exit
-$ docker commit ubuntu1 suzukiyuichi/nginx
-$ docker run -d -p 80:80 --name nginx1 suzukiyuichi/nginx /usr/sbin/nginx -g 'daemon off;' -c /etc/nginx/nginx.conf
 </pre>
+
+### Railsアプリを起動する。
+<pre>
+root@368e7144f980:/sample/myapp# rails s -b 0.0.0.0
+=> Booting WEBrick
+=> Rails 4.2.3 application starting in development on http://0.0.0.0:3000
+=> Run `rails server -h` for more startup options
+=> Ctrl-C to shutdown server
+[2015-08-07 13:22:46] INFO  WEBrick 1.3.1
+[2015-08-07 13:22:46] INFO  ruby 2.2.2 (2015-04-13) [x86_64-linux]
+[2015-08-07 13:22:46] INFO  WEBrick::HTTPServer#start: pid=10 port=3000
+</pre>
+
+### 動作の確認。
+
 <br/>
 <br/>
 ## ５．　Docker Hubにコンテナを公開
