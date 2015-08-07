@@ -5,7 +5,7 @@
 Git Bashを下記からインストール。
 https://msysgit.github.io/
 
-【Gitの場合】
+【Macの場合】
 まずxcodeが既にインストール済みの人はGit がインストールされています。
 <pre>
 $ git --version
@@ -160,17 +160,17 @@ CONTAINER ID      IMAGE       COMMAND        CREATED         STATUS          POR
 image名「rails」を使って作成されたcontainer「rails1」が実行されていることが分かります。<br/>
 以下に基本的なコンテナの操作方法を記載します。<br/>
 
-
+docker run コマンドを発行した後に、docker ps -a コマンドを実行しながら動作を確認するとより理解を深められます。
 #### ① 作成したcontainer を新規作成&実行する。
 CoreOS上から下記コマンドを実行
 <pre>
 core@core-01 ~ $ docker run -it --name [container名] [image名] /bin/bash
 </pre>
 <br/>
-#### ① containerを停止する。
+#### ② containerを停止する。
 接続したコンテナ上で下記コマンドを実行
 <pre>
-core@core-01 ~ $ docker run -it --name [container名] [image名] /bin/bash
+core@core-01 ~ $ exit
 </pre>
 <br/>
 もしくはCoreOS上から下記コマンドを実行
@@ -292,3 +292,8 @@ $ docker run -d -p 80:80 --name nginx1 suzukiyuichi/nginx /usr/sbin/nginx -g 'da
 </pre>
 <br/>
 <br/>
+## 時間が余った人は
+docker ほど高速に起動できなくていいけどサクッとサーバー立ち上げたいって人向けに、vagrant-cloudstack でIDCFのインスタンスをサクッと起動する方法があります。
+<br/>
+以下もやってみて下さい。
+http://www.idcf.jp/blog/cloud/vagrant-cloudstack/
