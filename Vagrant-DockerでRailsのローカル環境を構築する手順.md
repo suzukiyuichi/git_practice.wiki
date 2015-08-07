@@ -223,6 +223,13 @@ rails                latest              722c7f393bc4        3 weeks ago        
 </pre>
 <br/>
 
+### vimエディタをインストールする。
+<pre>
+root@fa946fa7d15e:/# apt-get update
+root@fa946fa7d15e:/# apt-get install vim
+</pre>
+<br/>
+
 ### Railsの初期構築を行う
 以下の手順でRailsの初期環境を構築します。
 
