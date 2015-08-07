@@ -107,7 +107,7 @@ Docker version 1.7.1, build 786b29d-dirty
 * IDCFクラウドにログイン(https://account.idcfcloud.com/auth/login)
 * CoreOSをテンプレートにマシンを作成。
 * SSHキーの作成
-* ネットワークの設定(グローバルでSSHとHTTPポートを空ける)
+* ネットワークの設定(グローバルでSSHとHTTPポートを空ける)<br/>
 　SSH(22):Any　⇒　仮想マシン:SSH(22)<br/>
 　HTTP(80):Any ⇒　ロードバランサ:HTTP(80)　⇒　仮想マシン:HTTP(80)<br/>　　
 <br/>
