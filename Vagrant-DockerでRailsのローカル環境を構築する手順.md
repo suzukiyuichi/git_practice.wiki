@@ -108,9 +108,13 @@ Docker version 1.7.1, build 786b29d-dirty
 * CoreOSをテンプレートにマシンを作成。
 * SSHキーの作成
 * ネットワークの設定(グローバルでSSHとHTTPポートを空ける)
+　SSH(22):Any　⇒　仮想マシン:SSH(22)<br/>
+　HTTP(80):Any ⇒　ロードバランサ:HTTP(80)　⇒　仮想マシン:HTTP(80)<br/>　　
 <br/>
 <br/>
+
 ## ４.　Docker上にRailsの環境を作ってみる。
+
 まず用語の説明から。
 * image　=>　コンテナの元となるミドルウェアのかたまり。テンプレート的なもの。
 * container　=>　image をベースにを生成されたミドルウェア一式。
