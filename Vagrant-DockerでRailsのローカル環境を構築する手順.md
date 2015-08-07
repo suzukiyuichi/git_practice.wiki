@@ -154,6 +154,14 @@ root@0ea5caec91c6:/#
 </pre>
 これはimage名「rails」を使って「rails1」というcontainerを作って実行してくださいという意味です。
 
+
+### まず、vimエディタをインストールする。
+<pre>
+root@fa946fa7d15e:/# apt-get update
+root@fa946fa7d15e:/# apt-get install vim
+</pre>
+<br/>
+
 ### コンテナのライフサイクルを理解する。
 ここで、別のターミナルを立ち上げて、以下のコマンドを実行してみます。
 <pre>
@@ -223,13 +231,6 @@ rails                latest              722c7f393bc4        3 weeks ago        
 </pre>
 <br/>
 
-### vimエディタをインストールする。
-<pre>
-root@fa946fa7d15e:/# apt-get update
-root@fa946fa7d15e:/# apt-get install vim
-</pre>
-<br/>
-
 ### Railsの初期構築を行う
 以下の手順でRailsの初期環境を構築します。
 
@@ -253,8 +254,6 @@ root@fa946fa7d15e:/sample/myapp# bundle install
 </pre>
 
 
-
-
 ### Railsを動かしてみる。
 コンテナを起動する。
 <pre>
@@ -274,6 +273,7 @@ root@368e7144f980:/sample/myapp# rails s -b 0.0.0.0
 </pre>
 
 ### 動作の確認。
+ブラウザからhttp://172.17.8.101/にアクセスして、表示を確認する。
 
 <br/>
 <br/>
@@ -331,13 +331,26 @@ Status: Downloaded newer image for suzukiyuichi/rails:latest
 </pre>
 <br/>
 <br/>
-### バックグラウンドでコンテナを実行する。
-※Railsの知見が無いため、とりあえずubunts上でnginxを動かしてバックグランドでコンテナを実行してみた
+### Railsを動かしてみる。
+コンテナを起動する。
 <pre>
-$ docker run -d -p 80:80 --name nginx1 suzukiyuichi/nginx /usr/sbin/nginx -g 'daemon off;' -c /etc/nginx/nginx.conf
+core@idcf-coreos ~ $ docker run -it -p 80:3000 -v /sample/myapp:/opt --name rails1 suzukiyuichi/rails /bin/bash
+</pre>
+
+### Railsアプリを起動する。
+<pre>
+root@368e7144f980:/sample/myapp# rails s -b 0.0.0.0
+=> Booting WEBrick
+=> Rails 4.2.3 application starting in development on http://0.0.0.0:3000
+=> Run `rails server -h` for more startup options
+=> Ctrl-C to shutdown server
+[2015-08-07 13:22:46] INFO  WEBrick 1.3.1
+[2015-08-07 13:22:46] INFO  ruby 2.2.2 (2015-04-13) [x86_64-linux]
+[2015-08-07 13:22:46] INFO  WEBrick::HTTPServer#start: pid=10 port=3000
 </pre>
 <br/>
-<br/>
+
+
 ## 時間が余った人は
 docker ほど高速に起動できなくていいけどサクッとサーバー立ち上げたいって人向けに、vagrant-cloudstack でIDCFのインスタンスをサクッと起動する方法があります。
 <br/>
